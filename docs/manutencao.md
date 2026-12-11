@@ -4,7 +4,8 @@ Guia para quem for cuidar do projeto nas próximas turmas.
 
 ## Tarefas de rotina
 
-- **No começo de cada semestre:** copie `supabase/convites.exemplo.sql` para `convites.sql`, coloque a turma nova (nomes, e-mails, papel e turma, ex.: `2027.1`) e rode no SQL Editor. Quem se cadastrar com esses e-mails já entra com o papel certo. Depois, em **Participantes**, marque quem publica no Instagram.
+- **No começo de cada semestre:** os alunos novos se cadastram no site e um professor libera em **Participantes**, escolhendo o papel e a turma (ex.: `2027.1`).
+- **Professor novo:** inclua o e-mail no `convites.sql`, rode no SQL Editor e envie o convite em **Authentication → Users → Invite user**. Ele só precisa criar a senha.
 - **Pessoa nova no meio do semestre:** ela cria a conta e um professor (ou alguém da pós-graduação) libera em **Participantes**, escolhendo o papel e a turma.
 - **Depois das férias:** se o site não carregar os dados, entre no painel do Supabase e reative o projeto (o plano gratuito pausa projetos sem uso).
 - **Espaço:** o plano gratuito tem limite de armazenamento. As imagens já são reduzidas antes do envio, mas vale olhar o uso em **Storage** de vez em quando.

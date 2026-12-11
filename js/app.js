@@ -220,6 +220,34 @@ function telaEntrada(aba = "entrar") {
   };
 }
 
+// Tela de criar senha: aparece para quem chega pelo e-mail de convite (professores)
+// ou pelo link de "esqueci minha senha"
+function telaDefinirSenha() {
+  const primeiro = (perfil?.nome || "").split(/\s+/).filter((x) => !/^(prof|dr)/i.test(x))[0] || "";
+  app.innerHTML = `<div class="tela-entrada"><div class="caixa-entrada cartao">
+    <div class="logo"><img src="${LOGO}" alt="Engenharia de Alimentos UFRRJ">
+      <h1>${primeiro ? `Bem-vindo(a), ${esc(primeiro)}!` : "Crie sua senha"}</h1>
+      <p>Crie uma senha para entrar no sistema de postagens da extensão.</p></div>
+    <form id="form-senha">
+      <label class="campo"><span>Nova senha</span><input name="senha" type="password" required minlength="6" autocomplete="new-password"></label>
+      <label class="campo"><span>Repita a senha</span><input name="senha2" type="password" required minlength="6" autocomplete="new-password"></label>
+      <div class="msg"></div>
+      <button class="principal" style="width:100%">Salvar senha e entrar</button>
+      <p class="dica">Mínimo de 6 caracteres.</p>
+    </form></div></div>`;
+  $("#form-senha").onsubmit = async (e) => {
+    e.preventDefault();
+    const { senha, senha2 } = Object.fromEntries(new FormData(e.target));
+    if (senha !== senha2) return ($(".msg").innerHTML = `<div class="erro">As senhas não são iguais.</div>`);
+    try {
+      await api.definirSenha(senha);
+      history.replaceState(null, "", "#/posts");
+      toast("Senha criada! Bem-vindo(a) ao sistema.");
+      iniciar();
+    } catch (err) { $(".msg").innerHTML = `<div class="erro">${esc(err.message)}</div>`; }
+  };
+}
+
 function telaAguardando() {
   app.innerHTML = `<div class="tela-entrada"><div class="caixa-entrada cartao" style="text-align:center">
     <div class="logo"><img src="${LOGO}" alt=""><h1>Quase lá, ${esc(perfil.nome.split(" ")[0])}!</h1>
@@ -1011,6 +1039,7 @@ window.addEventListener("hashchange", () => {
 
 async function render() {
   hashAnterior = location.hash;
+  if (perfil && api.precisaDefinirSenha()) return telaDefinirSenha();
   if (!perfil) return telaEntrada();
   if (perfil.papel === "pendente") return telaAguardando();
   const [rota, id] = location.hash.replace(/^#\//, "").split("?")[0].split("/");

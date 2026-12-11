@@ -192,7 +192,10 @@ create policy "editar o proprio nome" on public.perfis for update
 create or replace function public.proteger_papel()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if (new.papel is distinct from old.papel or new.turma is distinct from old.turma) and not public.sou_professor() then
+  -- auth.uid() vazio = mudança feita pelo painel do Supabase (dono do projeto): liberada
+  if auth.uid() is not null
+     and (new.papel is distinct from old.papel or new.turma is distinct from old.turma)
+     and not public.sou_professor() then
     raise exception 'Só professores podem mudar papéis e turmas.';
   end if;
   return new;

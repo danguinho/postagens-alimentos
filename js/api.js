@@ -53,7 +53,11 @@ async function reduzirImagem(arquivo, max = 1600, qualidade = 0.85) {
 // =====================================================================
 async function criarSupabaseApi() {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  // Chegou por link de convite ou de "esqueci minha senha"? (o Supabase manda type=invite / type=recovery)
+  const parametros = new URLSearchParams(location.hash.replace(/^#/, "") + "&" + location.search.replace(/^\?/, ""));
+  let precisaSenha = ["invite", "recovery"].includes(parametros.get("type"));
   const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  sb.auth.onAuthStateChange((evento) => { if (evento === "PASSWORD_RECOVERY") precisaSenha = true; });
   let perfil = null;
 
   const ok = ({ data, error }) => {
@@ -88,6 +92,11 @@ async function criarSupabaseApi() {
       ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split("#")[0] }));
     },
     async sair() { await sb.auth.signOut(); perfil = null; },
+    precisaDefinirSenha: () => precisaSenha,
+    async definirSenha(senha) {
+      ok(await sb.auth.updateUser({ password: senha }));
+      precisaSenha = false;
+    },
 
     async listarPerfis() {
       return ok(await sb.from("perfis").select("*").order("nome"));
@@ -203,6 +212,8 @@ function criarDemoApi() {
     },
     async redefinirSenha() {},
     async sair() { bd.usuario = null; salvar(); },
+    precisaDefinirSenha: () => false,
+    async definirSenha() {},
 
     async listarPerfis() { return copia(bd.perfis); },
     async mudarPapel(uid, papel) {

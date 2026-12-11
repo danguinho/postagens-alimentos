@@ -32,9 +32,9 @@ git config --global user.email "seu-email@exemplo.com"
 
 1. Em [supabase.com](https://supabase.com), clique em **New project**, escolha a região **South America (São Paulo)** e crie uma senha para o banco. Guarde essa senha, mas **não** coloque no código.
 2. Abra **SQL Editor → New query**, cole o conteúdo inteiro de `supabase/schema.sql` e clique em **Run**.
-3. Abra `supabase/convites.sql` (se ainda não existir, copie o `convites.exemplo.sql` com esse nome), **troque os e-mails pelos e-mails reais** de cada pessoa, cole no SQL Editor e clique em **Run**.
+3. **Professores como administradores:** abra `supabase/convites.sql` (se não existir, copie o `convites.exemplo.sql` com esse nome), troque pelos **e-mails reais dos professores**, cole no SQL Editor e clique em **Run**.
 
-O `schema.sql` cria as tabelas e as regras de segurança. O `convites.sql` faz cada pessoa da turma já entrar com o papel certo (professor, pós-graduação ou aluno) quando criar a conta.
+O `schema.sql` cria as tabelas e as regras de segurança. O `convites.sql` faz os professores entrarem já como administradores. Alunos e pós-graduação se cadastram sozinhos e um professor libera em **Participantes**.
 
 ## 4. Configurar o login
 
@@ -54,11 +54,20 @@ O `schema.sql` cria as tabelas e as regras de segurança. O `convites.sql` faz c
 
 > A chave **anon** é pública por natureza: quem protege os dados são as regras do `schema.sql`. **Nunca** coloque a chave `service_role` nem a senha do banco no código.
 
-## 6. Primeiro acesso e posts antigos
+## 6. Convidar os professores
+
+1. No Supabase: **Authentication → Users → Add user → Send invitation** (ou "Invite user"), digite o e-mail do professor e envie. Repita para cada um.
+2. O professor recebe um e-mail, clica no link e cai na tela **"Bem-vindo(a)! Crie sua senha"** do site. Depois de criar a senha, já entra como professor.
+3. *(Opcional)* Para o e-mail sair em português: **Authentication → Emails → Invite user** e troque o texto, por exemplo:
+   - Assunto: `Convite: sistema de postagens @alimentos.ufrrj`
+   - Mensagem: `<p>Olá! Você foi convidado(a) para o sistema de postagens da extensão de Engenharia de Alimentos da UFRRJ.</p><p><a href="{{ .ConfirmationURL }}">Clique aqui para criar sua senha</a></p>`
+
+> O envio de e-mail gratuito do Supabase manda **poucos e-mails por hora**. Se um convite não chegar, confira o spam e espere um pouco antes de reenviar.
+
+## 7. Primeiro acesso e posts antigos
 
 1. Abra o site e crie sua conta. Confirme pelo link que chega no e-mail.
 2. No Supabase, abra `supabase/importar-posts-antigos.sql`, troque `seu-email@ufrrj.br` pelo seu e-mail e rode no SQL Editor. Isso coloca no sistema os posts que já foram publicados.
-3. Peça para os professores criarem as contas, com o mesmo e-mail que está no `convites.sql`.
 
 ## Problemas comuns
 
@@ -66,7 +75,8 @@ O `schema.sql` cria as tabelas e as regras de segurança. O `convites.sql` faz c
 |---|---|
 | O site mostra "Modo demonstração" | O `js/config.js` está sem a URL ou a chave do Supabase. |
 | "Email not confirmed" | A pessoa precisa clicar no link de confirmação que chegou no e-mail (veja o spam). |
-| Alguém entrou como "Aguardando liberação" | O e-mail usado não está no `convites.sql`. Um professor libera em **Participantes**. |
+| Alguém entrou como "Aguardando liberação" | É o normal para alunos e pós-graduação: um professor libera em **Participantes**. Se for um professor, confira se o e-mail está igual ao do `convites.sql`. |
+| O link do convite ou do "esqueci minha senha" não abre a tela de senha | Confira em **Authentication → URL Configuration** se o Site URL é o endereço do site. |
 | Não consigo enviar imagem | Confira se o `schema.sql` rodou sem erro. Ele cria o espaço `imagens`. |
 | O site parou de carregar os dados | O plano gratuito do Supabase pausa projetos sem uso. Entre no painel e clique em **Restore project**. |
 | Quero aceitar outro tipo de e-mail (ex.: Hotmail) | Edite `DOMINIOS_PERMITIDOS` em `js/config.js`. Hoje aceita `@ufrrj.br` e `@gmail.com`; deixe `[]` para aceitar qualquer e-mail. |

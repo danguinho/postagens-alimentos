@@ -6,8 +6,8 @@
 // A "anon key" é pública por natureza: pode ficar aqui sem problema,
 // porque quem protege os dados são as regras de acesso do schema.sql.
 // Enquanto estiver vazio, o site roda em MODO DEMONSTRAÇÃO (dados só no seu navegador).
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+export const SUPABASE_URL = "https://dvxobljpeelknyftadwm.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_tIqVpn3L6dVa3QZyCeqG8w_bav_tcsq";
 
 // Link da pasta compartilhada do projeto no Google Drive (fotos, artes do Canva, arquivos grandes).
 // Aparece no menu e no painel. Deixe "" para esconder.
