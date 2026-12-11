@@ -1,0 +1,8 @@
+# Dados pessoais da turma (nomes e e-mails) — ficam só no computador de quem administra
+supabase/convites.sql
+js/dados-demo.local.js
+
+# arquivos do sistema
+.DS_Store
+Thumbs.db
+.vscode/

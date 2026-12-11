@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postagens · Engenharia de Alimentos UFRRJ</title>
+  <link rel="icon" href="img/simbolo.png">
+  <script>
+    // aplica o tema antes de desenhar a página (evita "piscar" branco)
+    (function () {
+      var t = null; try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Luckiest+Guy&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500;1,800&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+  <div id="app"><p style="padding:40px;text-align:center;color:#6B6458">Carregando…</p></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
